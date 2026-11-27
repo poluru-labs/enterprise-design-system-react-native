@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Enterprise Design Systems for React Native: A Practical TypeScript UI Foundation</title>
+		<meta name="description" content="Explore Enterprise Design Systems for React Native, an open-source TypeScript component library with semantic tokens, light and dark themes, SVG icons, Storybook, and Jest testing.">
+		<meta name="keywords" content="React Native design system, TypeScript component library, React Native UI components, design tokens, Storybook React Native, light dark theme React Native">
+		<meta name="author" content="Subrahmanyam Poluru">
+		<link rel="canonical" href="https://github.com/poluru-labs/enterprise-design-system-react-native">
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="Enterprise Design Systems for React Native">
+		<meta property="og:description" content="A detailed guide to a typed React Native design system built around reusable components, semantic tokens, themes, icons, and testable UI primitives.">
+		<meta property="og:url" content="https://github.com/poluru-labs/enterprise-design-system-react-native">
+		<meta name="twitter:card" content="summary">
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "TechArticle",
+				"headline": "Enterprise Design Systems for React Native: A Practical TypeScript UI Foundation",
+				"description": "An in-depth guide to the Enterprise Design Systems React Native component library.",
+				"author": {
+					"@type": "Person",
+					"name": "Subrahmanyam Poluru",
+					"url": "https://github.com/subrahmanyampoluru"
+				},
+				"publisher": {
+					"@type": "Organization",
+					"name": "Poluru Labs",
+					"url": "https://github.com/poluru-labs"
+				},
+				"isPartOf": {
+					"@type": "SoftwareSourceCode",
+					"name": "@poluru-labs/enterprise-design-system-react-native",
+					"codeRepository": "https://github.com/poluru-labs/enterprise-design-system-react-native",
+					"programmingLanguage": "TypeScript",
+					"license": "https://opensource.org/licenses/MIT"
+				}
+			}
+		</script>
+		<style>
+			:root { color-scheme: light; --ink: #152333; --muted: #526476; --brand: #0f6e6a; --brand-dark: #084845; --wash: #eef9f8; --line: #d7dee7; --paper: #ffffff; --code: #f4f6f8; }
+			* { box-sizing: border-box; }
+			body { margin: 0; color: var(--ink); background: #f4f6f8; font-family: Georgia, 'Times New Roman', serif; line-height: 1.72; }
+			.page { max-width: 1080px; margin: 0 auto; background: var(--paper); }
+			header { padding: 4.5rem clamp(1.25rem, 6vw, 5.5rem) 3.5rem; background: linear-gradient(135deg, #084845 0%, #0f6e6a 58%, #3db5af 100%); color: white; }
+			.eyebrow { margin: 0 0 1rem; color: #d4f1ef; font: 700 .78rem/1.2 Arial, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
+			h1, h2, h3 { color: var(--ink); font-family: Arial, Helvetica, sans-serif; line-height: 1.18; }
+			header h1 { max-width: 850px; margin: 0; color: white; font-size: clamp(2.3rem, 5vw, 4.6rem); letter-spacing: -.04em; }
+			.dek { max-width: 760px; margin: 1.5rem 0 0; color: #eef9f8; font-size: 1.22rem; }
+			.byline { margin: 2rem 0 0; color: #d4f1ef; font: .92rem/1.5 Arial, sans-serif; }
+			main { padding: 2.5rem clamp(1.25rem, 6vw, 5.5rem) 5rem; }
+			.intro { font-size: 1.15rem; }
+			nav { border: 1px solid var(--line); border-left: 4px solid var(--brand); padding: 1.25rem 1.5rem; margin: 0 0 3rem; background: #fbfcfd; font-family: Arial, sans-serif; }
+			nav strong { display: block; margin-bottom: .5rem; }
+			nav ol { columns: 2; margin: 0; padding-left: 1.3rem; }
+			nav li { padding: .15rem 0; }
+			a { color: var(--brand-dark); font-weight: 700; }
+			h2 { margin: 3.5rem 0 1rem; font-size: 2rem; }
+			h3 { margin: 2rem 0 .6rem; font-size: 1.3rem; }
+			p { max-width: 790px; }
+			ul, ol { max-width: 790px; }
+			li { margin: .4rem 0; }
+			.callout { margin: 1.5rem 0; padding: 1.25rem 1.5rem; background: var(--wash); border-top: 3px solid var(--brand); }
+			.callout p { margin: 0; }
+			pre { max-width: 790px; overflow-x: auto; padding: 1.25rem; background: var(--code); border: 1px solid var(--line); border-radius: 6px; font: .88rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+			code { padding: .12rem .3rem; background: var(--code); border-radius: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+			pre code { padding: 0; background: transparent; }
+			.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 790px; margin: 1.5rem 0; }
+			.fact { padding: 1rem; border: 1px solid var(--line); }
+			.fact strong { display: block; color: var(--brand-dark); font: 700 1.5rem Arial, sans-serif; }
+			.fact span { display: block; font: .88rem/1.4 Arial, sans-serif; color: var(--muted); }
+			footer { padding: 2rem clamp(1.25rem, 6vw, 5.5rem); background: var(--ink); color: #e8edf2; font: .9rem/1.6 Arial, sans-serif; }
+			footer a { color: #a6e2df; }
+			@media (max-width: 640px) { header { padding-top: 3rem; } nav ol { columns: 1; } .facts { grid-template-columns: 1fr; } h2 { font-size: 1.65rem; } }
+		</style>
+	</head>
+	<body>
+		<div class="page">
+			<header>
+				<p class="eyebrow">Poluru Labs / React Native engineering</p>
+				<h1>Enterprise Design Systems for React Native: A Practical TypeScript UI Foundation</h1>
+				<p class="dek">How a reusable component library brings consistent interaction, theming, tokens, icons, and testable UI primitives to mobile products.</p>
+				<p class="byline">By <strong>Subrahmanyam Poluru</strong> · Published August 21, 2026 · Open source under the MIT License</p>
+			</header>
+
+			<main>
+				<p class="intro">Building a serious React Native application is rarely blocked by the ability to render a button. The harder problem is consistency over time: every team needs the same spacing decisions, the same focus and disabled states, the same language for success and danger, and the same interaction patterns across screens. Without a shared foundation, those decisions are repeated in dozens of feature branches and slowly drift apart.</p>
+				<p> <a href="https://github.com/poluru-labs/enterprise-design-system-react-native">Enterprise Design Systems for React Native</a> is an open-source TypeScript component library created to address that problem. It ports the Enterprise Design System component surface to React Native while keeping a clear, central vocabulary for components, semantic colors, numeric tokens, SVG icons, themes, and testing. The package is published as <code>@poluru-labs/enterprise-design-system-react-native</code> and is designed for applications that need a dependable UI layer rather than a collection of disconnected examples.</p>
+				<p>This article explains what the project contains, why its architecture matters, how to install it, and how to evaluate it in a real product. It also shows how to explore the implementation in GitHub and the interactive Storybook build.</p>
+
+				<nav aria-label="Article contents">
+					<strong>In this article</strong>
+					<ol>
+						<li><a href="#why">Why a React Native design system matters</a></li>
+						<li><a href="#project">What the project includes</a></li>
+						<li><a href="#components">Component coverage</a></li>
+						<li><a href="#tokens">Tokens and semantic theming</a></li>
+						<li><a href="#setup">Install and build a first screen</a></li>
+						<li><a href="#storybook">Live demos with Storybook</a></li>
+						<li><a href="#testing">Testing and maintainability</a></li>
+						<li><a href="#workflow">A practical adoption workflow</a></li>
+						<li><a href="#author">Author and project links</a></li>
+					</ol>
+				</nav>
+
+				<section id="why">
+					<h2>Why a React Native design system matters</h2>
+					<p>A design system is not simply a component catalog. It is a set of decisions that makes product development more predictable. A button communicates a hierarchy of actions; a status component communicates meaning; a spacing token keeps a form readable; a theme provider ensures that the same interface remains coherent when its visual mode changes. Those decisions become especially valuable in React Native because the same application may need to behave across iOS, Android, and a web preview.</p>
+					<p>Local styles are easy to write and expensive to govern. One screen may use an eight-pixel gap, another a ten-pixel gap, and a third a hand-tuned margin that only works at one content size. A shared token set turns those values into named choices. A shared component turns repeated behavior into a maintained contract. The result is not uniformity for its own sake; it is a reduction in accidental variation so teams can spend their time on the product-specific parts of a screen.</p>
+					<p>The Enterprise Design Systems project takes a deliberately typed approach. Components are authored in TypeScript, exported through a single public surface, and supported by stories and tests. That combination gives consumers a discoverable API during development and gives maintainers a concrete place to improve behavior without searching through individual applications.</p>
+					<div class="callout"><p><strong>Core idea:</strong> reuse the decisions that should be stable, while leaving composition and product workflow in the hands of each application team.</p></div>
+				</section>
+
+				<section id="project">
+					<h2>What this project includes</h2>
+					<p>The package description is compact, but the repository tells a broader story. It combines a React Native runtime surface with a Storybook environment powered by <code>react-native-web</code>. That makes the library useful both inside a mobile app and as a browsable, reviewable component workspace.</p>
+					<div class="facts" aria-label="Project facts">
+						<div class="fact"><strong>60</strong><span>component directories in the source tree</span></div>
+						<div class="fact"><strong>39</strong><span>built-in SVG icons documented by the README</span></div>
+						<div class="fact"><strong>6010</strong><span>default Storybook development port</span></div>
+					</div>
+					<p>The public entry point re-exports tokens, icons, utilities, themes, and components. This matters for consumers: an application can import from the package root instead of coupling itself to internal directory paths. It also gives the library room to reorganize implementation files later while preserving the public API as a stable boundary.</p>
+					<p>The package supports React 18 and React 19, React Native 0.73 or newer, and <code>react-native-svg</code> 15 or newer. The repository uses Node 20 or newer for its development toolchain. The package is MIT licensed, has no runtime dependency on a large UI framework, and marks itself as side-effect free to help bundlers keep unused code out of application bundles.</p>
+				</section>
+
+				<section id="components">
+					<h2>Component coverage for real product surfaces</h2>
+					<p>A useful design system has to support more than the first screen of an app. This repository covers navigation, data presentation, forms, overlays, feedback, and smaller supporting primitives. The source is organized by component, which keeps ownership clear and makes it straightforward to open a focused implementation or story in GitHub.</p>
+					<h3>Navigation and structure</h3>
+					<p>Tabs, breadcrumbs, side navigation, accordions, stepper controls, segmented controls, and button groups help teams structure complex workflows. These patterns are common in enterprise applications where a user moves between sections, filters a workspace, or completes a multi-step task. Having them share tokens and interaction conventions reduces the visual cost of moving through the product.</p>
+					<h3>Forms and input</h3>
+					<p>The library includes inputs such as autocomplete, combobox, checkbox, date picker, date range picker, number input, pin input, radio, select, slider, switch, textarea, and time picker. This breadth is important because form behavior is where accessibility and state complexity accumulate. A component needs to represent values, validation, disabled states, loading, and user feedback without every feature team reinventing the same logic.</p>
+					<h3>Data and status</h3>
+					<p>Data tables, lists, description lists, pagination, meters, progress bars, circular progress, status, stat, timeline, and tree view provide a vocabulary for operational screens. These components are particularly useful for dashboards and administration tools, where users need to scan structured information quickly and understand what needs attention.</p>
+					<h3>Overlays and feedback</h3>
+					<p>Alerts, cards, drawers, dropdown menus, modals, popovers, tooltips, toasts, empty states, skeletons, and spinners handle the moments around the main content. Good product polish often comes from these states: what appears while data loads, what happens after an action succeeds, and how a user recovers from an error. A shared set keeps those moments familiar.</p>
+					<h3>Foundational primitives</h3>
+					<p>Buttons, links, badges, tags, avatars, dividers, icons, code snippets, Kbd, menus, rating, toolbar, and visually hidden content round out the system. They are small building blocks, but their repeated use gives a product its rhythm. The component list can be reviewed in the <a href="https://github.com/poluru-labs/enterprise-design-system-react-native/tree/main/src/components">GitHub components directory</a>.</p>
+				</section>
+
+				<section id="tokens">
+					<h2>Tokens and semantic theming</h2>
+					<p>The project separates raw design values from semantic meaning. The token module exposes a color palette, numeric spacing, radius values, typography scales, and motion durations. Spacing values are represented as numbers suitable for React Native layout, rather than requiring every consumer to translate web-oriented units at the point of use.</p>
+					<p>The color palette includes ink values for text and surfaces, a brand scale, and named success, warning, danger, and info colors. This gives a component enough range to build states without forcing application code to memorize hexadecimal values. Radius tokens range from none through small, medium, large, extra large, and full. Typography includes font sizes, weights, line-height values, and family names. Motion durations provide fast, normal, and slow timing choices.</p>
+					<p>Semantic theme colors are supplied through <code>ThemeProvider</code>. The provider accepts a controlled <code>theme</code> or an initial <code>defaultTheme</code>, and exposes the active theme, a setter, a toggle function, colors, palette, spacing, radius, typography, and motion through <code>useTheme</code>. Components that can operate outside a provider can use <code>useOptionalTheme</code>, which falls back to light tokens.</p>
+					<pre><code>import { ThemeProvider, useTheme } from '@poluru-labs/enterprise-design-system-react-native';
+
+function SettingsHeader() {
+	const { theme, colors, toggleTheme } = useTheme();
+
+	return (
+		&lt;Button onPress={toggleTheme}&gt;
+			{theme === 'dark' ? 'Use light theme' : 'Use dark theme'}
+		&lt;/Button&gt;
+	);
+}
+
+export function App() {
+	return (
+		&lt;ThemeProvider defaultTheme="light"&gt;
+			&lt;SettingsHeader /&gt;
+		&lt;/ThemeProvider&gt;
+	);
+}</code></pre>
+					<p>This is more than a visual toggle. Controlled mode allows an application to keep theme choice in its own preference or system appearance state. Uncontrolled mode is convenient for a self-contained experience. Both paths use the same theme value, which keeps component behavior consistent across screens.</p>
+					<p>The architecture also documents parity with the web Enterprise Design System theme, including the dark semantic map. That alignment is valuable for organizations sharing brand language across web and native products: teams can reason about semantic roles first and platform-specific rendering second.</p>
+				</section>
+
+				<section id="architecture">
+					<h2>A library boundary built for platform teams</h2>
+					<p>React Native design systems have a particular responsibility: they must be portable enough to work across platforms while still respecting platform conventions. A shared component should not be a web component squeezed into a mobile rectangle. It should expose React Native-friendly props and rendering, use native interaction primitives where appropriate, and keep platform-specific details behind a reusable API. This project starts from that native boundary and adds a browser preview through React Native Web for documentation.</p>
+					<p>The source layout supports that separation. Components live in their own directories, while tokens, icons, theme code, utilities, and test helpers have distinct homes. Export files gather those modules into public categories. This organization is more than a filing preference: it gives maintainers a way to locate ownership and gives consumers a way to understand what is intended to be public. A future contributor can improve a date picker without needing to untangle unrelated token definitions, and a product team can inspect the theme contract without reading every component.</p>
+					<p>The SVG icon registry follows the same principle. Instead of asking each application to install and configure a different icon set, the package exposes named icons through a shared component. An icon name such as <code>settings</code> or <code>plus</code> becomes part of a typed vocabulary. This keeps visual language consistent and lets an application pass icon intent into a button while the library owns rendering details. Because the project declares <code>react-native-svg</code> as a peer dependency, the native app remains in control of the underlying SVG installation and version resolution.</p>
+					<p>For platform teams, peer dependencies are an important signal. React and React Native are not bundled casually into the library; the consuming application provides them. That avoids duplicate framework instances and lets a product choose a compatible runtime within the supported ranges. The same applies to SVG support. Before adoption, a team should check its React Native version, native build configuration, and linking or autolinking setup, then verify the icon and component stories on both a simulator and a physical device when the UI relies on platform behavior.</p>
+					<h3>Accessibility belongs in the component contract</h3>
+					<p>Accessibility is easiest to maintain when it is considered at the primitive level. A button should expose an understandable label and state. A form control should communicate its value and validation outcome. A modal should make its purpose and dismissal behavior clear. A tooltip should supplement an unfamiliar control rather than become the only place where its meaning exists. The repository includes a visually hidden primitive and an accessibility utility area, which signals that accessible output is part of the system vocabulary rather than an afterthought applied screen by screen.</p>
+					<p>Consumers still have responsibility. A component cannot infer a meaningful label for an icon-only action, know whether a status message is urgent, or decide whether a form error should receive focus. The practical approach is shared defaults plus deliberate content: use the library's accessible structure, provide application-specific labels, and test the resulting screen with assistive technology. React Native Testing Library can verify important roles and text contracts, while device checks confirm the experience in VoiceOver and TalkBack.</p>
+					<h3>How to evaluate a release</h3>
+					<p>When reviewing a new package version, look beyond the visual diff. Check whether public exports remain stable, whether token values preserve semantic contrast, whether theme switching updates all dependent components, and whether a newly added prop has a sensible default. Run the typecheck and tests from a clean checkout. Build the package to confirm that declarations and JavaScript are emitted. Finally, open the Storybook build and exercise the states that matter to your product: long labels, empty data, loading, validation, disabled actions, dark surfaces, and narrow screens.</p>
+					<p>This evaluation discipline is especially useful for a shared library because regressions may appear far from the component that changed. A spacing adjustment can affect every form. A semantic color change can alter alerts, badges, and status indicators. An icon registry change can affect bundle resolution. The combination of typed exports, focused stories, and automated tests gives a team several small signals instead of relying on one expensive end-to-end check.</p>
+				</section>
+
+				<section id="setup">
+					<h2>Install and build a first screen</h2>
+					<p>Start with a React Native application that satisfies the peer requirements, then install the package and its SVG peer dependency:</p>
+					<pre><code>npm install @poluru-labs/enterprise-design-system-react-native react-native-svg</code></pre>
+					<p>A small screen can immediately combine a themed provider, a primary action, an icon, and toast feedback. The repository README uses this pattern because it demonstrates the library's value without hiding it behind a large application framework.</p>
+					<pre><code>import {
+	Button,
+	Icon,
+	showToast,
+	ThemeProvider,
+	ToastProvider,
+} from '@poluru-labs/enterprise-design-system-react-native';
+
+export function App() {
+	return (
+		&lt;ThemeProvider defaultTheme="light"&gt;
+			&lt;ToastProvider&gt;
+				&lt;Button
+					icon="plus"
+					onPress={() =&gt; showToast({ title: 'Saved', variant: 'success' })}
+				&gt;
+					Save
+				&lt;/Button&gt;
+				&lt;Icon name="settings" size="lg" /&gt;
+			&lt;/ToastProvider&gt;
+		&lt;/ThemeProvider&gt;
+	);
+}</code></pre>
+					<p>The important design choice is composition. The package does not ask the application to surrender its navigation, data fetching, or business logic. It supplies the UI pieces and the theme context; the product decides how those pieces form a workflow. That boundary makes adoption incremental. A team can begin with buttons and form fields, then introduce overlays or data components as its needs grow.</p>
+					<p>For local development, the repository provides <code>npm run typecheck</code> for TypeScript validation, <code>npm test</code> for Jest, and <code>npm run build</code> to emit the distributable output. This simple script surface is a useful signal for teams evaluating a library: the expected quality checks are visible and easy to run.</p>
+				</section>
+
+				<section id="storybook">
+					<h2>Live demos with Storybook</h2>
+					<p>Interactive documentation is one of the best ways to evaluate a design system. The project uses Storybook with the React Vite framework and aliases React Native to <code>react-native-web</code> for the browser preview. The theme toolbar exposes light and dark modes, so reviewers can inspect states without building a separate mobile shell for every change.</p>
+					  <p><strong>Browse the <a href="https://github.com/poluru-labs/enterprise-design-system-react-native/tree/main/storybook-static">Storybook build artifacts</a></strong> in the repository, or run the interactive demo locally. The source and implementation remain available in the <a href="https://github.com/poluru-labs/enterprise-design-system-react-native">GitHub repository</a>. When working locally, run:</p>
+					<pre><code>npm install
+npm run storybook</code></pre>
+					<p>The local Storybook server listens on <code>http://127.0.0.1:6010</code>. For a production-style static preview, the repository also includes commands to build Storybook and serve the generated <code>storybook-static</code> directory on port 6006. The checked-in static build makes the project easier to inspect and gives maintainers a concrete artifact for visual review.</p>
+					<p>Stories are not only marketing screenshots. They are focused scenarios for states that can be difficult to reproduce inside a full application: a loading skeleton, a disabled control, a populated table, a dark surface, or a toast after an action. Reviewing those states in isolation makes design and engineering conversations faster and exposes inconsistencies before they spread.</p>
+				</section>
+
+				<section id="testing">
+					<h2>Testing and maintainability</h2>
+					<p>The repository uses Jest together with React Native Testing Library and Jest Native matchers. That stack is appropriate for a component library because it encourages tests that observe behavior and accessible output rather than reaching into implementation details. A component should be able to change its internal styles or composition while preserving the contract that consumers rely on.</p>
+					<p>TypeScript adds another layer of protection. Public props, theme values, icon names, and token shapes are checked when the package is built. The package emits type declarations alongside JavaScript, allowing consuming applications to discover component APIs directly in their editor. For enterprise teams, that feedback loop matters: a typo in a variant or an invalid icon name should be found during development, not after a release reaches a device.</p>
+					<p>A healthy contribution loop can therefore be small and repeatable:</p>
+					<ol>
+						<li>Define or update the component contract in TypeScript.</li>
+						<li>Add a focused Storybook story for the default and meaningful edge states.</li>
+						<li>Add behavior tests for interaction, rendering, and important accessibility outcomes.</li>
+						<li>Run <code>npm run typecheck</code>, <code>npm test</code>, and <code>npm run build</code>.</li>
+						<li>Review the Storybook output in both theme modes before publishing.</li>
+					</ol>
+					<p>The repository also includes theme-provider tests and mocks for React Native, SVG, and native code generation. Those test seams allow the library to be validated in a JavaScript test environment without pretending that a unit test is a substitute for a device. The distinction is useful: fast tests protect contracts, while Storybook and platform builds provide visual and integration confidence.</p>
+				</section>
+
+				<section id="workflow">
+					<h2>A practical adoption workflow</h2>
+					<p>Introducing a design system into an existing product works best as a sequence of visible wins. Begin by choosing one repeated workflow, such as a settings form, an administration table, or a create-and-confirm flow. Replace its repeated controls with the library components and keep the surrounding business logic unchanged. This exposes the real integration questions: theme ownership, navigation conventions, platform differences, and any missing states.</p>
+					<p>Next, establish the theme boundary near the application root. Decide whether the app owns the current theme or whether the provider should manage its own state. Controlled theme mode is a good fit when appearance follows the operating system or a persisted user preference. The default mode is convenient for prototypes and isolated flows. Either way, make the decision once so individual screens do not invent competing theme mechanisms.</p>
+					<p>Then agree on token usage. A design system cannot prevent every custom value, and it should not try to. Product-specific illustration, brand campaigns, or unusual data visualizations may need their own styles. Everyday layout and semantic state colors should use the shared tokens whenever possible. This gives design review a clear question: is this difference intentional, or is it accidental drift?</p>
+					<p>Finally, use Storybook as a team review surface. A product designer can inspect the same states an engineer tests. A mobile engineer can compare light and dark behavior without navigating through a deep app state. A maintainer can reproduce a bug with a small story rather than a complete customer journey. Over time, this creates a living record of how the system is expected to behave.</p>
+					<div class="callout"><p><strong>Evaluation checklist:</strong> verify installation, peer dependency compatibility, theme ownership, icon coverage, form behavior, accessibility expectations, Storybook review, and the package's build and test commands before standardizing it across many applications.</p></div>
+				</section>
+
+				<section id="author">
+					<h2>Author and project links</h2>
+					<p><strong>Subrahmanyam Poluru</strong> is the author listed for the package and is associated with Poluru Labs. You can find the author on <a href="https://github.com/subrahmanyampoluru">GitHub</a> or contact <a href="mailto:subrahmanyam@polurulabs.com">subrahmanyam@polurulabs.com</a>. The project is maintained in the <a href="https://github.com/poluru-labs/enterprise-design-system-react-native">Poluru Labs GitHub repository</a>.</p>
+					<p>Useful starting points:</p>
+					<ul>
+						<li><a href="https://github.com/poluru-labs/enterprise-design-system-react-native">Source repository and README</a></li>
+						<li><a href="https://github.com/poluru-labs/enterprise-design-system-react-native/tree/main/storybook-static">Storybook build artifacts</a> and local interactive demo instructions</li>
+						<li><a href="https://github.com/poluru-labs/enterprise-design-system-react-native/tree/main/src/components">Component source directory</a></li>
+						<li><a href="https://github.com/poluru-labs/enterprise-design-system-react-native/tree/main/src/theme">Theme provider and semantic colors</a></li>
+						<li><a href="https://github.com/poluru-labs/enterprise-design-system-react-native/tree/main/src/tokens">Design token source</a></li>
+					</ul>
+					<p>For teams looking for a typed React Native design system, this project offers a clear foundation: reusable UI components, semantic light and dark themes, numeric layout tokens, a shared SVG icon registry, browser-based stories, and a testable TypeScript package boundary. Its value is not that every application must look identical. Its value is that the important interface decisions can be shared, reviewed, and improved in one place.</p>
+				</section>
+			</main>
+
+			<footer>
+				<p>Enterprise Design Systems for React Native · <a href="https://github.com/poluru-labs/enterprise-design-system-react-native">GitHub</a> · MIT License</p>
+				<p>Article by Subrahmanyam Poluru · <a href="https://github.com/subrahmanyampoluru">Author profile</a></p>
+			</footer>
+		</div>
+	</body>
+</html>

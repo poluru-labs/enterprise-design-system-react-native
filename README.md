@@ -2,6 +2,10 @@
 
 TypeScript React Native port of the Enterprise Design System with the same component surface as the web components package.
 
+**Package:** [`@poluru-labs/enterprise-design-system-react-native`](https://www.npmjs.com/package/@poluru-labs/enterprise-design-system-react-native)  
+**Source:** [github.com/poluru-labs/enterprise-design-system-react-native](https://github.com/poluru-labs/enterprise-design-system-react-native)  
+Maintained by [Subrahmanyam Poluru](https://polurus.com) · Poluru Labs.
+
 ## Features
 
 - **Brand:** Enterprise Design Systems
@@ -50,3 +54,7 @@ export function App() {
 | `npm run build` | Emit `dist/` types + JS |
 | `npm run storybook` | Storybook on **6010** |
 | `npm run typecheck` | `tsc --noEmit` |
+
+## License
+
+MIT © 2026 [Subrahmanyam Poluru](https://polurus.com) / Poluru Labs
